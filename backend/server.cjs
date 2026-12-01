@@ -45,6 +45,18 @@ function lesSakstekst(body) {
   return { tittel, beskrivelse };
 }
 
+// Nginx setter denne headeren til klientens faktiske IPv4-adresse.
+const supportIp = process.env.SUPPORT_CLIENT_IP;
+
+function krevSupport(req, res, next) {
+  res.set('Cache-Control', 'no-store');
+  if (!supportIp || req.get('X-Client-IP') !== supportIp) {
+    return res.status(403).json({ melding: 'Denne handlingen krever supporttilgang.' });
+  }
+  return next();
+}
+
+
 const app = express();
 app.use(express.json());
 
@@ -52,7 +64,7 @@ app.get('/api/helse', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
-app.get('/api/saker', (_req, res) => {
+app.get('/api/saker', krevSupport, (_req, res) => {
   res.json(hentSaker.all());
 });
 
@@ -62,10 +74,11 @@ app.post('/api/saker', (req, res) => {
 
   // Send data som parametere slik at brukerens tekst behandles som verdier.
   const { lastInsertRowid } = opprettSak.run(data.tittel, data.beskrivelse);
-  return res.status(201).json(hentSak.get(lastInsertRowid));
+  const sak = hentSak.get(lastInsertRowid);
+  return res.status(201).json(supportIp && req.get('X-Client-IP') === supportIp ? sak : { id: sak.id });
 });
 
-app.patch('/api/saker/:id', (req, res) => {
+app.patch('/api/saker/:id', krevSupport, (req, res) => {
   const id = Number(req.params.id);
   if (!/^[1-9][0-9]*$/.test(req.params.id) || !Number.isSafeInteger(id)) {
     return res.status(400).json({ melding: 'Ugyldig saksnummer.' });

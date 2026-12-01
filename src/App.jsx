@@ -3,6 +3,7 @@ import Sak from './Sak.jsx';
 
 export default function App() {
   const [saker, setSaker] = useState([]);
+  const [harSupporttilgang, setHarSupporttilgang] = useState(false);
   const [tittel, setTittel] = useState('');
   const [beskrivelse, setBeskrivelse] = useState('');
   const [laster, setLaster] = useState(true);
@@ -17,9 +18,13 @@ export default function App() {
     async function hentSaker() {
       try {
         const svar = await fetch('/api/saker', { signal: kontroll.signal });
+        if (svar.status === 403) return;
         if (!svar.ok) throw new Error('Henting feilet');
         const data = await svar.json();
-        if (!kontroll.signal.aborted) setSaker(data);
+        if (!kontroll.signal.aborted) {
+          setHarSupporttilgang(true);
+          setSaker(data);
+        }
       } catch {
         if (!kontroll.signal.aborted) setHentefeil('Kunne ikke hente saker. Last inn siden på nytt for å prøve igjen.');
       } finally {
@@ -51,7 +56,7 @@ export default function App() {
       if (!svar.ok) throw new Error('Lagring feilet');
 
       const sak = await svar.json();
-      setSaker((tidligere) => [sak, ...tidligere]);
+      if (harSupporttilgang) setSaker((tidligere) => [sak, ...tidligere]);
       setTittel('');
       setBeskrivelse('');
       setMelding(`Sak #${sak.id} er opprettet.`);
@@ -73,7 +78,7 @@ export default function App() {
       </header>
 
       <section aria-labelledby="ny-sak">
-        <h2 id="ny-sak">Registrer ny sak</h2>
+        <h2 id="ny-sak">{harSupporttilgang ? 'Registrer ny sak' : 'Meld inn et problem'}</h2>
         <form onSubmit={registrerSak}>
           <label htmlFor="tittel">Tittel</label>
           <input id="tittel" value={tittel} onChange={(e) => setTittel(e.target.value)} maxLength={120} required />
@@ -81,27 +86,29 @@ export default function App() {
           <label htmlFor="beskrivelse">Beskrivelse</label>
           <textarea id="beskrivelse" value={beskrivelse} onChange={(e) => setBeskrivelse(e.target.value)} maxLength={4000} rows={4} required />
 
-          <button type="submit" disabled={laster || lagrer || Boolean(hentefeil)}>
-            {lagrer ? 'Lagrer …' : 'Opprett sak'}
+          <button type="submit" disabled={laster || lagrer}>
+            {lagrer ? 'Lagrer …' : harSupporttilgang ? 'Opprett sak' : 'Send inn sak'}
           </button>
         </form>
         {skjemafeil && <p role="alert">{skjemafeil}</p>}
         {melding && <p role="status">{melding}</p>}
       </section>
 
-      <section aria-labelledby="saksoversikt">
-        <h2 id="saksoversikt">Saksoversikt</h2>
-        {laster && <p>Laster saker …</p>}
-        {hentefeil && <p role="alert">{hentefeil}</p>}
-        {!laster && !hentefeil && saker.length === 0 && <p>Ingen saker registrert ennå.</p>}
-        {saker.length > 0 && (
-          <ul className="saksliste">
-            {saker.map((sak) => (
-              <Sak key={sak.id} sak={sak} oppdaterOversikt={oppdaterOversikt} />
-            ))}
-          </ul>
-        )}
-      </section>
+      {laster && <p>Sjekker tilgang …</p>}
+      {hentefeil && <p role="alert">{hentefeil}</p>}
+      {harSupporttilgang && (
+        <section aria-labelledby="saksoversikt">
+          <h2 id="saksoversikt">Saksoversikt</h2>
+          {!laster && !hentefeil && saker.length === 0 && <p>Ingen saker registrert ennå.</p>}
+          {saker.length > 0 && (
+            <ul className="saksliste">
+              {saker.map((sak) => (
+                <Sak key={sak.id} sak={sak} oppdaterOversikt={oppdaterOversikt} />
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
     </main>
   );
 }
