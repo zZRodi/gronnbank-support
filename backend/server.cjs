@@ -1,5 +1,6 @@
 const express = require('express');
 const { mkdirSync } = require('node:fs');
+const { BlockList, isIPv4 } = require('node:net');
 const { dirname, join } = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 
@@ -45,12 +46,29 @@ function lesSakstekst(body) {
   return { tittel, beskrivelse };
 }
 
-// Nginx setter denne headeren til klientens faktiske IPv4-adresse.
+// Nginx overskriver X-Client-IP med klientens faktiske adresse.
+const supportSubnett = process.env.SUPPORT_CLIENT_SUBNET;
 const supportIp = process.env.SUPPORT_CLIENT_IP;
+const supportAdresser = new BlockList();
+
+if (supportSubnett) {
+  const [nett, prefiks, ...resten] = supportSubnett.split('/');
+  if (!isIPv4(nett) || !/^(?:[0-9]|[12][0-9]|3[0-2])$/.test(prefiks) || resten.length > 0) {
+    throw new Error('SUPPORT_CLIENT_SUBNET må være et IPv4-subnett, for eksempel 192.168.10.0/28.');
+  }
+  supportAdresser.addSubnet(nett, Number(prefiks));
+} else if (isIPv4(supportIp)) {
+  supportAdresser.addAddress(supportIp);
+}
+
+function harSupporttilgang(req) {
+  const klientIp = req.get('X-Client-IP');
+  return isIPv4(klientIp) && supportAdresser.check(klientIp);
+}
 
 function krevSupport(req, res, next) {
   res.set('Cache-Control', 'no-store');
-  if (!supportIp || req.get('X-Client-IP') !== supportIp) {
+  if (!harSupporttilgang(req)) {
     return res.status(403).json({ melding: 'Denne handlingen krever supporttilgang.' });
   }
   return next();
@@ -75,7 +93,7 @@ app.post('/api/saker', (req, res) => {
   // Send data som parametere slik at brukerens tekst behandles som verdier.
   const { lastInsertRowid } = opprettSak.run(data.tittel, data.beskrivelse);
   const sak = hentSak.get(lastInsertRowid);
-  return res.status(201).json(supportIp && req.get('X-Client-IP') === supportIp ? sak : { id: sak.id });
+  return res.status(201).json(harSupporttilgang(req) ? sak : { id: sak.id });
 });
 
 app.patch('/api/saker/:id', krevSupport, (req, res) => {
