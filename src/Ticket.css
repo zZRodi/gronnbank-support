@@ -1,0 +1,28 @@
+.sak h3 {
+  margin-top: 0;
+}
+
+.sak form {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.sak form label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.sak select {
+  padding: 0.55rem;
+}
+
+.saksbeskrivelse {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sakshandlinger {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

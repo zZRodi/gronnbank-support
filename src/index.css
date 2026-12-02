@@ -4,13 +4,8 @@ body {
   background-color: #f4f7f5;
   color: #17251e;
 }
-main {
-  max-width: 52rem;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-}
 
-section {
+.panel {
   margin-top: 1.5rem;
   padding: 1.25rem;
   border: 1px solid #cbd9cf;
@@ -18,16 +13,7 @@ section {
   background: #fff;
 }
 
-h2, h3 {
-  margin-top: 0;
-}
-
-form {
-  display: grid;
-  gap: 0.65rem;
-}
-
-input, textarea, button {
+input, textarea, select, button {
   font: inherit;
 }
 
@@ -50,36 +36,4 @@ button {
 button:disabled {
   opacity: 0.65;
   cursor: default;
-}
-
-.saksliste {
-  padding: 0;
-  list-style: none;
-}
-
-.saksliste li + li {
-  border-top: 1px solid #cbd9cf;
-  padding-top: 1rem;
-}
-
-.saksbeskrivelse {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-
-.saksliste form label {
-  display: grid;
-  gap: 0.25rem;
-}
-
-select {
-  font: inherit;
-  padding: 0.55rem;
-}
-
-.sakshandlinger {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
 }

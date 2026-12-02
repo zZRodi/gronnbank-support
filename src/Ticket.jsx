@@ -1,12 +1,14 @@
 import { useState } from 'react';
+import './Ticket.css';
 
-export default function Sak({ sak, oppdaterOversikt }) {
+export default function Ticket({ sak, oppdaterOversikt }) {
   const [utkast, setUtkast] = useState(null);
   const [lagrer, setLagrer] = useState(false);
   const [feil, setFeil] = useState('');
   const [melding, setMelding] = useState('');
   const avsluttet = sak.status === 'Avsluttet';
 
+  // Skriv i en kopi av saken fram til brukeren trykker Lagre.
   function startRedigering() {
     setUtkast({ tittel: sak.tittel, beskrivelse: sak.beskrivelse, status: sak.status });
     setFeil('');
@@ -29,6 +31,7 @@ export default function Sak({ sak, oppdaterOversikt }) {
         setFeil(data.melding || 'Kunne ikke lagre endringene. Prøv igjen.');
         return;
       }
+      // Send den lagrede saken tilbake til App, som eier listen.
       oppdaterOversikt(data);
       setUtkast(null);
       setMelding(data.status === 'Avsluttet' ? 'Saken er avsluttet.' : 'Endringene er lagret.');
@@ -40,7 +43,7 @@ export default function Sak({ sak, oppdaterOversikt }) {
   }
 
   return (
-    <li>
+    <li className="sak">
       <h3>#{sak.id} {sak.tittel}</h3>
       <p>Status: {sak.status}</p>
       <p className="saksbeskrivelse">{sak.beskrivelse}</p>

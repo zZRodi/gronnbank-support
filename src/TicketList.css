@@ -1,0 +1,14 @@
+.saksoversikt h2 {
+  margin-top: 0;
+}
+
+.saksoversikt-liste {
+  padding: 0;
+  list-style: none;
+}
+
+.saksoversikt-liste > li + li {
+  margin-top: 1rem;
+  border-top: 1px solid #cbd9cf;
+  padding-top: 1rem;
+}

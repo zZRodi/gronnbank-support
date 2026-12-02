@@ -1,0 +1,8 @@
+.ny-sak h2 {
+  margin-top: 0;
+}
+
+.ny-sak form {
+  display: grid;
+  gap: 0.65rem;
+}
