@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import './Ticket.css';
+import './style/Ticket.css';
 
 export default function Ticket({ sak, oppdaterOversikt }) {
   const [utkast, setUtkast] = useState(null);

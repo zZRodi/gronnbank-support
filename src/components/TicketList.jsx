@@ -1,5 +1,5 @@
 import Ticket from './Ticket.jsx';
-import './TicketList.css';
+import './style/TicketList.css';
 
 export default function TicketList({ saker, oppdaterOversikt }) {
   return (

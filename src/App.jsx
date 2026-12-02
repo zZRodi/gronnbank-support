@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import PageHeader from './PageHeader.jsx';
-import NewTicketForm from './NewTicketForm.jsx';
-import TicketList from './TicketList.jsx';
+import PageHeader from './components/PageHeader.jsx';
+import NewTicketForm from './components/NewTicketForm.jsx';
+import TicketList from './components/TicketList.jsx';
 import './App.css';
 
 export default function App() {

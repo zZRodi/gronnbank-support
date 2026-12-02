@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import './NewTicketForm.css';
+import './style/NewTicketForm.css';
 
 export default function NewTicketForm({ harSupporttilgang, laster, vedOpprettet }) {
   const [tittel, setTittel] = useState('');
