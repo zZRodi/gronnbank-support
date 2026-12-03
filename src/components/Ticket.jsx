@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import PrioritySelect from './PrioritySelect.jsx';
 import './style/Ticket.css';
 
 export default function Ticket({ sak, oppdaterOversikt }) {
@@ -7,10 +8,16 @@ export default function Ticket({ sak, oppdaterOversikt }) {
   const [feil, setFeil] = useState('');
   const [melding, setMelding] = useState('');
   const avsluttet = sak.status === 'Avsluttet';
+  const prioritet = sak.prioritet ?? 'Normal';
 
   // Skriv i en kopi av saken fram til brukeren trykker Lagre.
   function startRedigering() {
-    setUtkast({ tittel: sak.tittel, beskrivelse: sak.beskrivelse, status: sak.status });
+    setUtkast({
+      tittel: sak.tittel,
+      beskrivelse: sak.beskrivelse,
+      status: sak.status,
+      prioritet,
+    });
     setFeil('');
     setMelding('');
   }
@@ -46,6 +53,9 @@ export default function Ticket({ sak, oppdaterOversikt }) {
     <li className="sak">
       <h3>#{sak.id} {sak.tittel}</h3>
       <p>Status: {sak.status}</p>
+      <p>
+        Prioritet: <strong className={prioritet === 'Høy' ? 'prioritet-hoy' : undefined}>{prioritet}</strong>
+      </p>
       <p className="saksbeskrivelse">{sak.beskrivelse}</p>
       {avsluttet && sak.avsluttet && <p>Avsluttet {sak.avsluttet} UTC</p>}
       {utkast && (
@@ -65,6 +75,11 @@ export default function Ticket({ sak, oppdaterOversikt }) {
               <option>{sak.status === 'Åpen' ? 'Pågår' : 'Avsluttet'}</option>
             </select>
           </label>
+          <PrioritySelect
+            prioritet={utkast.prioritet}
+            vedEndring={(nyPrioritet) => setUtkast({ ...utkast, prioritet: nyPrioritet })}
+            deaktivert={lagrer}
+          />
           <div className="sakshandlinger">
             <button type="submit" disabled={lagrer}>{lagrer ? 'Lagrer …' : 'Lagre endringer'}</button>
             <button type="button" disabled={lagrer} onClick={() => { setUtkast(null); setFeil(''); }}>Avbryt</button>

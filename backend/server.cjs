@@ -21,13 +21,35 @@ db.exec(`
   )
 `);
 
+// Sjekk og oppdater tabellen i samme transaksjon hvis to oppstarter overlapper.
+db.exec('PRAGMA busy_timeout = 5000; BEGIN IMMEDIATE;');
+try {
+  const kolonner = db.prepare('PRAGMA table_info(saker)').all();
+  const harPrioritet = kolonner.some((kolonne) => kolonne.name === 'prioritet');
+
+  if (!harPrioritet) {
+    // En ny kolonne med standardverdi gir også gamle saker prioriteten Normal.
+    db.exec(`
+      ALTER TABLE saker
+      ADD COLUMN prioritet TEXT NOT NULL DEFAULT 'Normal'
+      CHECK (prioritet IN ('Lav', 'Normal', 'Høy'))
+    `);
+  }
+
+  db.exec('COMMIT');
+} catch (feil) {
+  db.exec('ROLLBACK');
+  throw feil;
+}
+
 const hentSaker = db.prepare('SELECT * FROM saker ORDER BY id DESC');
 const hentSak = db.prepare('SELECT * FROM saker WHERE id = ?');
 const opprettSak = db.prepare('INSERT INTO saker (tittel, beskrivelse) VALUES (?, ?)');
 
 const oppdaterSak = db.prepare(`
   UPDATE saker
-  SET tittel = ?, beskrivelse = ?, status = ?, endret = CURRENT_TIMESTAMP,
+  SET tittel = ?, beskrivelse = ?, status = ?, prioritet = COALESCE(?, prioritet),
+      endret = CURRENT_TIMESTAMP,
       avsluttet = CASE WHEN ? = 'Avsluttet' THEN CURRENT_TIMESTAMP ELSE NULL END
   WHERE id = ? AND status = ?
   RETURNING *
@@ -116,6 +138,13 @@ app.patch('/api/saker/:id', krevSupport, (req, res) => {
   const data = lesSakstekst({ ...sak, ...felter });
   if (data.melding) return res.status(400).json(data);
 
+  // Hvis skjemaet ikke sender prioritet, behold verdien som er lagret.
+  const harNyPrioritet = Object.hasOwn(felter, 'prioritet');
+  const prioritet = harNyPrioritet ? felter.prioritet : null;
+  if (harNyPrioritet && !['Lav', 'Normal', 'Høy'].includes(prioritet)) {
+    return res.status(400).json({ melding: 'Velg Lav, Normal eller Høy prioritet.' });
+  }
+
   const status = Object.hasOwn(felter, 'status') ? felter.status : sak.status;
   // En åpen sak må tas under behandling før support kan avslutte den.
   const nesteStatus = sak.status === 'Åpen' ? 'Pågår' : 'Avsluttet';
@@ -123,7 +152,7 @@ app.patch('/api/saker/:id', krevSupport, (req, res) => {
     return res.status(400).json({ melding: 'Denne statusovergangen er ikke tillatt.' });
   }
 
-  const endret = oppdaterSak.get(data.tittel, data.beskrivelse, status, status, id, sak.status);
+  const endret = oppdaterSak.get(data.tittel, data.beskrivelse, status, prioritet, status, id, sak.status);
   if (!endret) return res.status(409).json({ melding: 'Saken er endret. Last inn siden på nytt.' });
   return res.json(endret);
 });
