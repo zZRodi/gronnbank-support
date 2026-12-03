@@ -1,13 +1,22 @@
 .prioritetsfilter {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
-  cursor: pointer;
+  margin-top: 1rem;
 }
 
-.prioritetsfilter input {
-  width: 1.1rem;
-  height: 1.1rem;
-  margin: 0;
-  accent-color: #14533b;
+.prioritetsfilter button {
+  border: 1px solid #14533b;
+  background: #fff;
+  color: #14533b;
+}
+
+.prioritetsfilter button[aria-pressed='true'] {
+  background: #14533b;
+  color: #fff;
+}
+
+.prioritetsfilter button:focus-visible {
+  outline: 2px solid #14533b;
+  outline-offset: 2px;
 }

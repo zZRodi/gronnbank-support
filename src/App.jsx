@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import PageHeader from './components/PageHeader.jsx';
+import PriorityFilter from './components/PriorityFilter.jsx';
 import NewTicketForm from './components/NewTicketForm.jsx';
 import TicketList from './components/TicketList.jsx';
 import './App.css';
@@ -9,6 +10,9 @@ export default function App() {
   const [harSupporttilgang, setHarSupporttilgang] = useState(false);
   const [laster, setLaster] = useState(true);
   const [hentefeil, setHentefeil] = useState('');
+
+  // Toppmenyen og saksoversikten bruker samme filtervalg.
+  const [visBareHoy, setVisBareHoy] = useState(false);
 
   // Spør API-et om sakslisten når siden åpnes. Vanlige brukere får 403.
   useEffect(() => {
@@ -51,7 +55,11 @@ export default function App() {
 
   return (
     <main className="app">
-      <PageHeader />
+      <PageHeader>
+        {harSupporttilgang && (
+          <PriorityFilter visBareHoy={visBareHoy} endreFilter={setVisBareHoy} />
+        )}
+      </PageHeader>
       <NewTicketForm
         harSupporttilgang={harSupporttilgang}
         laster={laster}
@@ -61,7 +69,11 @@ export default function App() {
       {laster && <p>Sjekker tilgang …</p>}
       {hentefeil && <p role="alert">{hentefeil}</p>}
       {harSupporttilgang && (
-        <TicketList saker={saker} oppdaterOversikt={oppdaterOversikt} />
+        <TicketList
+          saker={saker}
+          visBareHoy={visBareHoy}
+          oppdaterOversikt={oppdaterOversikt}
+        />
       )}
     </main>
   );

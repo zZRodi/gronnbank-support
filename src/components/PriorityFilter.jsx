@@ -1,14 +1,14 @@
 import './style/PriorityFilter.css';
 
-export default function PriorityFilter({ bareHoyPrioritet, vedEndring }) {
+export default function PriorityFilter({ visBareHoy, endreFilter }) {
   return (
-    <label className="prioritetsfilter">
-      <input
-        type="checkbox"
-        checked={bareHoyPrioritet}
-        onChange={(hendelse) => vedEndring(hendelse.target.checked)}
-      />
-      Kun høy prioritet
-    </label>
+    <nav className="prioritetsfilter" aria-label="Saksvisning">
+      <button type="button" aria-pressed={!visBareHoy} onClick={() => endreFilter(false)}>
+        Alle saker
+      </button>
+      <button type="button" aria-pressed={visBareHoy} onClick={() => endreFilter(true)}>
+        Kun høy prioritet
+      </button>
+    </nav>
   );
 }

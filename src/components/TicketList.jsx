@@ -1,24 +1,20 @@
-import { useState } from 'react';
 import Ticket from './Ticket.jsx';
-import PriorityFilter from './PriorityFilter.jsx';
 import './style/TicketList.css';
 
-export default function TicketList({ saker, oppdaterOversikt }) {
-  const [bareHoyPrioritet, setBareHoyPrioritet] = useState(false);
-
-  // Filteret endrer bare hvilke saker som vises. Alle sakene beholdes i listen.
-  const synligeSaker = bareHoyPrioritet
-    ? saker.filter((sak) => sak.prioritet === 'Høy')
-    : saker;
+export default function TicketList({ saker, visBareHoy, oppdaterOversikt }) {
+  // Start med alle saker. Filtrer lista når support velger høy prioritet.
+  let synligeSaker = saker;
+  if (visBareHoy) {
+    synligeSaker = saker.filter((sak) => sak.prioritet === 'Høy');
+  }
 
   return (
     <section className="saksoversikt panel" aria-labelledby="saksoversikt">
       <h2 id="saksoversikt">Saksoversikt</h2>
-      <PriorityFilter bareHoyPrioritet={bareHoyPrioritet} vedEndring={setBareHoyPrioritet} />
 
       {synligeSaker.length === 0 ? (
         <p role="status">
-          {bareHoyPrioritet ? 'Ingen saker med høy prioritet.' : 'Ingen saker registrert ennå.'}
+          {visBareHoy ? 'Ingen saker med høy prioritet.' : 'Ingen saker registrert ennå.'}
         </p>
       ) : (
         <ul className="saksoversikt-liste">
