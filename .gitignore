@@ -23,5 +23,5 @@ dist-ssr
 *.sln
 *.sw?
 
-# Lokal SQLite-database
+# Ignore the local SQLite database and its related files.
 /backend/data/

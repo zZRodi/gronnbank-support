@@ -1,39 +1,39 @@
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  background-color: #f4f7f5;
-  color: #17251e;
-}
+body { /* Set the base appearance of the page. */
+  margin: 0; /* Remove the browser's default margin. */
+  font-family: system-ui, sans-serif; /* Use the system font with a sans-serif fallback. */
+  background-color: #f4f7f5; /* Set the page background. */
+  color: #17251e; /* Set the default text color. */
+} /* End the body rule. */
 
-.panel {
-  margin-top: 1.5rem;
-  padding: 1.25rem;
-  border: 1px solid #cbd9cf;
-  border-radius: 0.75rem;
-  background: #fff;
-}
+.panel { /* Style each panel that groups related content. */
+  margin-top: 1.5rem; /* Leave space above each panel. */
+  padding: 1.25rem; /* Add space inside the panel. */
+  border: 1px solid #cbd9cf; /* Draw a subtle panel border. */
+  border-radius: 0.75rem; /* Round the panel corners. */
+  background: #fff; /* Put the panel on a white background. */
+} /* End the panel rule. */
 
-input, textarea, select, button {
-  font: inherit;
-}
+input, textarea, select, button { /* Apply the same typography to interactive controls. */
+  font: inherit; /* Inherit font settings from the surrounding page. */
+} /* End the control font rule. */
 
-input, textarea {
-  padding: 0.55rem;
-  border: 1px solid #718579;
-  border-radius: 0.25rem;
-}
+input, textarea { /* Apply shared styles to text fields. */
+  padding: 0.55rem; /* Add space inside each text field. */
+  border: 1px solid #718579; /* Draw the outline around each field. */
+  border-radius: 0.25rem; /* Round the field corners. */
+} /* End the text field rule. */
 
-button {
-  justify-self: start;
-  padding: 0.55rem 1rem;
-  border: 0;
-  border-radius: 0.35rem;
-  background: #14533b;
-  color: #fff;
-  cursor: pointer;
-}
+button { /* Apply the default appearance to buttons. */
+  justify-self: start; /* Align grid-based buttons with the start of their container. */
+  padding: 0.55rem 1rem; /* Add space around the button label. */
+  border: 0; /* Remove the browser's default border. */
+  border-radius: 0.35rem; /* Round the button corners. */
+  background: #14533b; /* Color the button green. */
+  color: #fff; /* Use white text on the green background. */
+  cursor: pointer; /* Show the pointer cursor for a clickable control. */
+} /* End the default button rule. */
 
-button:disabled {
-  opacity: 0.65;
-  cursor: default;
-}
+button:disabled { /* Style buttons that cannot be used. */
+  opacity: 0.65; /* Dim a disabled button. */
+  cursor: default; /* Restore the default cursor over a disabled button. */
+} /* End the disabled button rule. */

@@ -1,32 +1,32 @@
-.sak h3 {
-  margin-top: 0;
-}
+.ticket h3 { /* Target the heading in each ticket. */
+  margin-top: 0; /* Remove space above the heading. */
+} /* End the heading rule. */
 
-.sak form {
-  display: grid;
-  gap: 0.65rem;
-}
+.ticket form { /* Target the form inside a ticket. */
+  display: grid; /* Arrange form controls in a grid. */
+  gap: 0.65rem; /* Add space between form controls. */
+} /* End the form layout rule. */
 
-.sak form label {
-  display: grid;
-  gap: 0.25rem;
-}
+.ticket form label { /* Target labels in the edit form. */
+  display: grid; /* Lay out the label's text and control in a grid. */
+  gap: 0.25rem; /* Leave a small space between the label and its control. */
+} /* End the label rule. */
 
-.sak select {
-  padding: 0.55rem;
-}
+.ticket select { /* Target dropdowns inside a ticket. */
+  padding: 0.55rem; /* Add padding inside the dropdown. */
+} /* End the dropdown rule. */
 
-.saksbeskrivelse {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
+.ticket-description { /* Target the ticket's description. */
+  white-space: pre-wrap; /* Preserve the user's line breaks and allow the text to wrap. */
+  overflow-wrap: anywhere; /* Break long words that would overflow the container. */
+} /* End the description rule. */
 
-.sakshandlinger {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
+.ticket-actions { /* Target the group of ticket actions. */
+  display: flex; /* Lay out the action buttons with flexbox. */
+  flex-wrap: wrap; /* Let actions wrap if space runs out. */
+  gap: 0.5rem; /* Add space between the action buttons. */
+} /* End the action group rule. */
 
-.prioritet-hoy {
-  color: #9c2c1f;
-}
+.high-priority { /* Target a ticket's high-priority label. */
+  color: #9c2c1f; /* Give high priority a distinct red-brown text color. */
+} /* End the priority label rule. */
