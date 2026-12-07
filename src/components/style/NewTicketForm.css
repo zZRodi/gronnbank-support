@@ -1,8 +1,9 @@
-.new-ticket h2 { /* Target the heading in the new-ticket section. */
-  margin-top: 0; /* Remove the heading's top margin. */
-} /* End the heading rule. */
+/* Styrer avstanden mellom feltene i innmeldingsskjemaet. */
+.new-ticket h2 {
+  margin-top: 0;
+}
 
-.new-ticket form { /* Target the form in the new-ticket section. */
-  display: grid; /* Lay out the form fields as a grid. */
-  gap: 0.65rem; /* Leave space between the form fields. */
-} /* End the form rule. */
+.new-ticket form {
+  display: grid;
+  gap: 0.65rem;
+}

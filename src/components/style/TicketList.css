@@ -1,14 +1,15 @@
-.ticket-overview h2 { /* Target the heading in the ticket list. */
-  margin-top: 0; /* Remove the heading's top margin. */
-} /* End the overview heading rule. */
+/* Gir saksoversikten en ryddig liste med skille mellom sakene. */
+.ticket-overview h2 {
+  margin-top: 0;
+}
 
-.ticket-list-items { /* Target the unordered list of tickets. */
-  padding: 0; /* Remove the browser's default list padding. */
-  list-style: none; /* Remove list bullets. */
-} /* End the list reset. */
+.ticket-list-items {
+  padding: 0;
+  list-style: none;
+}
 
-.ticket-list-items > li + li { /* Target each ticket that follows another ticket. */
-  margin-top: 1rem; /* Add separation above the ticket. */
-  border-top: 1px solid #cbd9cf; /* Draw a divider between tickets. */
-  padding-top: 1rem; /* Add padding below the divider. */
-} /* End the ticket spacing rule. */
+.ticket-list-items > li + li {
+  margin-top: 1rem;
+  border-top: 1px solid #cbd9cf;
+  padding-top: 1rem;
+}

@@ -1,5 +1,6 @@
-.app { /* Style the main application wrapper. */
-  max-width: 52rem; /* Limit the content width on large screens. */
-  margin: 0 auto; /* Center the wrapper horizontally. */
-  padding: 2rem 1rem; /* Give the content breathing room at the edges. */
-} /* End the wrapper rule. */
+/* Sentrerer hovedområdet og holder innholdet lesbart på store skjermer. */
+.app {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}

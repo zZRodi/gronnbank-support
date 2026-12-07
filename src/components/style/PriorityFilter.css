@@ -1,22 +1,24 @@
-.priority-filter { /* Target the priority filter menu. */
-  display: flex; /* Lay out the filter buttons with flexbox. */
-  flex-wrap: wrap; /* Let the buttons wrap on narrow screens. */
-  gap: 0.5rem; /* Add space between the buttons. */
-  margin-top: 1rem; /* Add space above the menu. */
-} /* End the menu rule. */
+/* Plasserer knappene og lar dem gå over på flere rader når det trengs. */
+.priority-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
 
-.priority-filter button { /* Target buttons inside the filter menu. */
-  border: 1px solid #14533b; /* Give each button a green border. */
-  background: #fff; /* Use a white background by default. */
-  color: #14533b; /* Use green text by default. */
-} /* End the default button styles. */
+.priority-filter button {
+  border: 1px solid #14533b;
+  background: #fff;
+  color: #14533b;
+}
 
-.priority-filter button[aria-pressed='true'] { /* Target the button whose filter is active. */
-  background: #14533b; /* Give the active button a green background. */
-  color: #fff; /* Use white text for contrast. */
-} /* End the active button styles. */
+/* Marker aktivt filter og gi synlig fokus ved bruk av tastatur. */
+.priority-filter button[aria-pressed='true'] {
+  background: #14533b;
+  color: #fff;
+}
 
-.priority-filter button:focus-visible { /* Target a button with visible focus, such as when navigating with Tab. */
-  outline: 2px solid #14533b; /* Draw a green focus outline. */
-  outline-offset: 2px; /* Place the outline slightly outside the button. */
-} /* End the focus rule. */
+.priority-filter button:focus-visible {
+  outline: 2px solid #14533b;
+  outline-offset: 2px;
+}
