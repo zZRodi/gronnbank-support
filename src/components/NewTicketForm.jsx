@@ -18,19 +18,19 @@ export default function NewTicketForm({ hasSupportAccess, isLoading, onTicketCre
 
     try {
       const response = await fetch('/api/saker', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tittel: title, beskrivelse: description }),
+        method: 'POST', // forteller serveren hva nettleseren ber den om å gjøre.
+        headers: { 'Content-Type': 'application/json' }, //Headeren forteller hvilket format du sender
+        body: JSON.stringify({ tittel: title, beskrivelse: description }), //er innholdet du sender
       });
 
-      if (response.status === 400) {
+      if (response.status === 400) { // API-et avviste det som ble sendt inn
         const data = await response.json();
         setFormError(data.melding || 'Sjekk tittel og beskrivelse.');
         return;
       }
       if (!response.ok) throw new Error('Lagring feilet');
 
-      const ticket = await response.json();
+      const ticket = await response.json(); //leser JSON svaret.
       onTicketCreated(ticket);
       setTitle('');
       setDescription('');
@@ -48,10 +48,10 @@ export default function NewTicketForm({ hasSupportAccess, isLoading, onTicketCre
     <section className="new-ticket panel" aria-labelledby="new-ticket">
       <h2 id="new-ticket">{hasSupportAccess ? 'Registrer ny sak' : 'Meld inn et problem'}</h2>
       <form onSubmit={submitTicket}>
-        <label htmlFor="title">Tittel</label>
+        <label htmlFor="title">Tittel</label> {/*kobler teksten «Tittel» til feltet med id="title". Når brukeren klikker på etiketten, flyttes fokus til feltet. */}
         <input
           id="title"
-          value={title}
+          value={title} //viser verdien React har lagret i title
           onChange={(event) => setTitle(event.target.value)}
           maxLength={120}
           required
@@ -62,12 +62,12 @@ export default function NewTicketForm({ hasSupportAccess, isLoading, onTicketCre
           id="description"
           value={description}
           onChange={(event) => setDescription(event.target.value)}
-          maxLength={4000}
-          rows={4}
+          maxLength={4000} 
+          rows={4} //starthøyde på omtrent fire tekstlinjer
           required
         />
 
-        <button type="submit" disabled={isLoading || isSaving}>
+        <button type="submit" disabled={isLoading || isSaving}> {/*gjør knappen utilgjengelig mens appen sjekker tilgang (isLoading) eller mens en sak sendes inn*/}
           {isSaving ? 'Lagrer …' : submitLabel}
         </button>
       </form>

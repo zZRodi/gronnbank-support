@@ -15,15 +15,15 @@ export default function App() {
 
   // Henter sakslista og sjekker supporttilgangen når siden åpnes. Kallet avbrytes hvis komponenten fjernes.
   useEffect(() => {
-    const controller = new AbortController();
+    const controller = new AbortController(); //lager et objekt som lar deg avbryte hentingen av sakslista.
 
-    async function loadTickets() {
-      try {
+    async function loadTickets() { 
+      try { //samler koden som kan kaste en feil, og håndterer feilen i catch-blokken.
         const response = await fetch('/api/saker', { signal: controller.signal });
-        if (response.status === 403) return;
+        if (response.status === 403) return; //statuskode
         if (!response.ok) throw new Error('Henting feilet');
 
-        const data = await response.json();
+        const data = await response.json(); //gjør om responsen til et JavaScript-objekt.
         if (!controller.signal.aborted) {
           setHasSupportAccess(true);
           setTickets(data);
