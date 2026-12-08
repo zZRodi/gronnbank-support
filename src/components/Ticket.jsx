@@ -30,7 +30,7 @@ export default function Ticket({ ticket, updateTicketList }) {
 
     try {
       const response = await fetch(`/api/saker/${ticket.id}`, {
-        method: 'PATCH',
+        method: 'PATCH', //vi vill oppdatere
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tittel: draft.title, beskrivelse: draft.description, status: draft.status, prioritet: draft.priority }),
       });

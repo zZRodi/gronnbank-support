@@ -22,10 +22,10 @@ db.exec(`
 `);
 
 // Utvider eksisterende databaser med prioritet. Gamle saker får Normal, og transaksjonen kan rulles tilbake ved feil.
-db.exec('PRAGMA busy_timeout = 5000; BEGIN IMMEDIATE;');
+db.exec('PRAGMA busy_timeout = 5000; BEGIN IMMEDIATE;'); //venter i 5 sekunder og får skrive tilgang
 try {
-  const columns = db.prepare('PRAGMA table_info(saker)').all();
-  const hasPriorityColumn = columns.some((column) => column.name === 'prioritet');
+  const columns = db.prepare('PRAGMA table_info(saker)').all(); //henter informasjon
+  const hasPriorityColumn = columns.some((column) => column.name === 'prioritet');  //sjekker om det er en kolonne som heter prioritet
 
   if (!hasPriorityColumn) {
     db.exec(`
@@ -46,13 +46,20 @@ const listTickets = db.prepare('SELECT * FROM saker ORDER BY id DESC');
 const getTicket = db.prepare('SELECT * FROM saker WHERE id = ?');
 const insertTicket = db.prepare('INSERT INTO saker (tittel, beskrivelse) VALUES (?, ?)');
 
-// Beholder lagret prioritet hvis feltet er utelatt, og sjekker at statusen fortsatt er den som ble lest.
+// oppdaterer en sak i sqlite og gir express den oppdaterte saken tilbake
 const updateTicket = db.prepare(`
+  --Velger en sak.
   UPDATE saker
+  --Angir feltet som skal endres.
+  --COALESCE beholder den nye prioriteten, eller beholder den gamle hvis ingen ny prioritet ble sendt.
   SET tittel = ?, beskrivelse = ?, status = ?, prioritet = COALESCE(?, prioritet),
+  --lagrer tidspunktet for oppdateringen
       endret = CURRENT_TIMESTAMP,
+      --ellers settes avsluttet til NULL, som betyr at feltet er uten verdi
       avsluttet = CASE WHEN ? = 'Avsluttet' THEN CURRENT_TIMESTAMP ELSE NULL END
+      --finner sak med riktig ID
   WHERE id = ? AND status = ?
+  --Gir tilbake alle fletene i den oppdaterte saken.
   RETURNING *
 `);
 
@@ -144,8 +151,8 @@ app.patch('/api/saker/:id', requireSupport, (req, res) => {
   const data = validateTicketText({ ...ticket, ...fields });
   if (data.melding) return res.status(400).json(data);
 
-  const hasPriorityUpdate = Object.hasOwn(fields, 'prioritet');
-  const priority = hasPriorityUpdate ? fields.prioritet : null;
+  const hasPriorityUpdate = Object.hasOwn(fields, 'prioritet'); //sjekker om feilds inneholder prioritet
+  const priority = hasPriorityUpdate ? fields.prioritet : null; //lengere nede tolker sqlite null som at den skal beholde den lagrede prioriteten
   if (hasPriorityUpdate && !['Lav', 'Normal', 'Høy'].includes(priority)) {
     return res.status(400).json({ melding: 'Velg Lav, Normal eller Høy prioritet.' });
   }
@@ -155,10 +162,10 @@ app.patch('/api/saker/:id', requireSupport, (req, res) => {
   if (status !== ticket.status && status !== nextStatus) {
     return res.status(400).json({ melding: 'Denne statusovergangen er ikke tillatt.' });
   }
-
+//Return 409 hvis oppdateringen ikke treaff saken, for eksempel hvis statusen ble endret i mellomtiden
   const updatedTicket = updateTicket.get(data.title, data.description, status, priority, status, id, ticket.status);
   if (!updatedTicket) return res.status(409).json({ melding: 'Saken er endret. Last inn siden på nytt.' });
-  return res.json(updatedTicket);
+  return res.json(updatedTicket); //sender oppdaterte saken som JSON, hvor ticket.jsx leser svaret.
 });
 
 // Lytter bare på localhost. Nginx videresender nettleserens API-kall til denne porten.
